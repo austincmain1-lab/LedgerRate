@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Generator — LedgerRate</title>
+  <meta name="description" content="Create professional freelance invoices in your browser. Save locally, print to PDF. Free and private.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F1D17',
+            panel: '#16261F',
+            panel2: '#1C2E25',
+            paper: '#EDEAE1',
+            paperdim: '#B9C0B5',
+            gold: '#C9A227',
+            goldbright: '#E0BA3D',
+            green: '#2F9469',
+            greenbright: '#3FBE87',
+            brick: '#C1503F',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%23C9A227' rx='4' width='32' height='32'/><text x='16' y='22' text-anchor='middle' fill='%230F1D17' font-family='monospace' font-size='14' font-weight='bold'>LR</text></svg>">
+</head>
+<body class="bg-ink text-paper min-h-screen flex flex-col">
+
+  <header class="site-header no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="site-logo"><div class="site-logo-mark">LR</div><div class="site-logo-text">Ledger<span>Rate</span></div></a>
+      <nav class="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+        <a href="index.html" class="nav-tab">Calculator</a>
+        <a href="quote.html" class="nav-tab">Quote</a>
+        <a href="goal.html" class="nav-tab">Goal</a>
+        <a href="invoice.html" class="nav-tab" aria-current="page">Invoice</a>
+        <a href="history.html" class="nav-tab">History</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div id="auth-nav-desktop" class="hidden md:flex items-center gap-2"></div>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-paperdim hover:text-paper" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gold/10 px-4 py-3 flex flex-col gap-3">
+      <a href="index.html" class="nav-tab">Calculator</a>
+      <a href="quote.html" class="nav-tab">Quote</a>
+      <a href="goal.html" class="nav-tab">Goal</a>
+      <a href="invoice.html" class="nav-tab" aria-current="page">Invoice</a>
+      <a href="history.html" class="nav-tab">History</a>
+      <div id="auth-nav-mobile" class="pt-2 border-t border-gold/10 flex flex-col gap-2"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
+
+    <div class="ad-slot mb-8 no-print" data-ad-slot="leaderboard" aria-label="Advertisement">Ad — Leaderboard 728×90</div>
+
+    <div class="page-hero no-print">
+      <div class="hero-accent"></div>
+      <h1>Invoice Generator</h1>
+      <p>Fill in client details and line items. Preview updates live — print or save as PDF when ready.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- Editor -->
+      <div class="no-print space-y-6">
+        <form id="invoice-form" class="ledger-panel space-y-5">
+
+          <h2 class="font-display text-lg font-semibold text-paper">Client details</h2>
+
+          <div>
+            <label for="client-name" class="field-label">Client name</label>
+            <input type="text" id="client-name" class="field-input" placeholder="Acme Corp">
+          </div>
+
+          <div>
+            <label for="client-email" class="field-label">Client email</label>
+            <input type="email" id="client-email" class="field-input" placeholder="billing@acme.com">
+          </div>
+
+          <div>
+            <label for="client-address" class="field-label">Client address</label>
+            <textarea id="client-address" class="field-input" rows="2" placeholder="123 Main St&#10;City, ST 12345"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="invoice-number" class="field-label">Invoice number</label>
+              <input type="text" id="invoice-number" class="field-input font-mono num">
+            </div>
+            <div>
+              <label for="tax-pct" class="field-label">Tax %</label>
+              <input type="number" id="tax-pct" class="field-input font-mono num" value="0" min="0" max="100" step="0.1">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="issue-date" class="field-label">Issue date</label>
+              <input type="date" id="issue-date" class="field-input font-mono num">
+            </div>
+            <div>
+              <label for="due-date" class="field-label">Due date</label>
+              <input type="date" id="due-date" class="field-input font-mono num">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display text-lg font-semibold text-paper">Line items</h2>
+              <button type="button" id="pull-rate-btn" class="btn-ghost text-xs py-1 px-2">Pull my saved rate</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="line-items-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Qty/Hrs</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="line-items-body"></tbody>
+              </table>
+            </div>
+
+            <button type="button" id="add-row-btn" class="btn-ghost mt-3 text-sm">+ Add row</button>
+          </div>
+
+          <div class="border-t border-gold/10 pt-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="text-paperdim">Subtotal</span>
+              <span id="subtotal-display" class="font-mono num text-greenbright">$0.00</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-paperdim">Tax</span>
+              <span id="tax-amount-display" class="font-mono num">$0.00</span>
+            </div>
+            <div class="flex justify-between font-semibold">
+              <span>Grand total</span>
+              <span id="grand-total-display" class="font-mono num text-greenbright text-lg">$0.00</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="button" id="print-btn" class="btn-primary flex-1">Print / Save as PDF</button>
+            <button type="button" id="save-invoice-btn" class="btn-ghost flex-1">Save invoice</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Preview -->
+      <div>
+        <h2 class="font-display text-lg font-semibold text-paper mb-4 no-print">Preview</h2>
+        <div id="invoice-preview" class="invoice-preview"></div>
+      </div>
+
+    </div>
+
+    <div class="ad-slot my-8 no-print" data-ad-slot="rectangle" aria-label="Advertisement">Ad — Medium Rectangle 300×250</div>
+
+  </main>
+
+  <footer class="border-t border-gold/10 mt-auto no-print">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-paperdim">
+      <span>&copy; 2026 LedgerRate</span>
+      <a href="privacy.html" class="text-gold hover:text-goldbright transition-colors">Privacy Policy</a>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-6">
+      <div class="ad-slot" data-ad-slot="leaderboard" aria-label="Advertisement">Ad — Leaderboard 728×90</div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/invoice.js"></script>
+</body>
+</html>

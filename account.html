@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account — LedgerRate</title>
+  <meta name="description" content="Sign in or create a free LedgerRate account to sync your rates and invoices across devices.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%23C9A227' rx='4' width='32' height='32'/><text x='16' y='22' text-anchor='middle' fill='%230F1D17' font-family='monospace' font-size='14' font-weight='bold'>LR</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink: '#0F1D17', panel: '#16261F', panel2: '#1C2E25', paper: '#EDEAE1', paperdim: '#B9C0B5', gold: '#C9A227', goldbright: '#E0BA3D', green: '#2F9469', greenbright: '#3FBE87', brick: '#C1503F' }, fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'], mono: ['"IBM Plex Mono"','ui-monospace','monospace'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-ink text-paper min-h-screen flex flex-col">
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="site-logo"><div class="site-logo-mark">LR</div><div class="site-logo-text">Ledger<span>Rate</span></div></a>
+      <nav class="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+        <a href="index.html" class="nav-tab">Calculator</a>
+        <a href="quote.html" class="nav-tab">Quote</a>
+        <a href="goal.html" class="nav-tab">Goal</a>
+        <a href="invoice.html" class="nav-tab">Invoice</a>
+        <a href="history.html" class="nav-tab">History</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div id="auth-nav-desktop" class="hidden md:flex items-center gap-2"></div>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-paperdim hover:text-paper" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gold/10 px-4 py-3 flex flex-col gap-3">
+      <a href="index.html" class="nav-tab">Calculator</a>
+      <a href="quote.html" class="nav-tab">Quote</a>
+      <a href="goal.html" class="nav-tab">Goal</a>
+      <a href="invoice.html" class="nav-tab">Invoice</a>
+      <a href="history.html" class="nav-tab">History</a>
+      <div id="auth-nav-mobile" class="pt-2 border-t border-gold/10 flex flex-col gap-2"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
+    <div class="page-hero text-center max-w-lg mx-auto">
+      <div class="hero-accent mx-auto"></div>
+      <h1>Your account</h1>
+      <p>Sync rates and invoices across devices. No credit card, no catch.</p>
+    </div>
+
+    <div id="cloud-notice" class="ledger-panel auth-panel mb-6"></div>
+
+    <div class="ledger-panel auth-panel">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-panel="sign-in">Sign in</button>
+        <button type="button" class="auth-tab" data-panel="sign-up">Create account</button>
+      </div>
+
+      <div id="auth-message" class="hidden" role="alert"></div>
+
+      <form id="sign-in-form" class="space-y-4">
+        <div>
+          <label for="sign-in-email" class="field-label">Email</label>
+          <input type="email" id="sign-in-email" name="email" class="field-input" required autocomplete="email">
+        </div>
+        <div>
+          <label for="sign-in-password" class="field-label">Password</label>
+          <input type="password" id="sign-in-password" name="password" class="field-input" required autocomplete="current-password" minlength="6">
+        </div>
+        <button type="submit" class="btn-primary w-full">Sign in</button>
+      </form>
+
+      <form id="sign-up-form" class="space-y-4 hidden">
+        <div>
+          <label for="sign-up-email" class="field-label">Email</label>
+          <input type="email" id="sign-up-email" name="email" class="field-input" required autocomplete="email">
+        </div>
+        <div>
+          <label for="sign-up-password" class="field-label">Password</label>
+          <input type="password" id="sign-up-password" name="password" class="field-input" required autocomplete="new-password" minlength="6">
+          <p class="text-xs text-paperdim mt-1">At least 6 characters</p>
+        </div>
+        <button type="submit" class="btn-primary w-full">Create account</button>
+      </form>
+
+      <p class="text-xs text-paperdim mt-6 text-center leading-relaxed">
+        By creating an account you agree to our <a href="privacy.html" class="text-gold hover:text-goldbright">Privacy Policy</a>.
+        Guest mode works without an account — data stays in your browser until you sign in.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-paperdim">
+      <span>&copy; 2026 LedgerRate</span>
+      <a href="privacy.html" class="text-gold hover:text-goldbright">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

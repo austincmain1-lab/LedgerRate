@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income Goal — LedgerRate</title>
+  <meta name="description" content="Set an annual income target and calculate the hourly rate you need to hit it.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%23C9A227' rx='4' width='32' height='32'/><text x='16' y='22' text-anchor='middle' fill='%230F1D17' font-family='monospace' font-size='14' font-weight='bold'>LR</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink: '#0F1D17', panel: '#16261F', panel2: '#1C2E25', paper: '#EDEAE1', paperdim: '#B9C0B5', gold: '#C9A227', goldbright: '#E0BA3D', green: '#2F9469', greenbright: '#3FBE87', brick: '#C1503F' }, fontFamily: { display: ['"Space Grotesk"','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'], mono: ['"IBM Plex Mono"','ui-monospace','monospace'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-ink text-paper min-h-screen flex flex-col">
+
+  <header class="site-header">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="index.html" class="site-logo"><div class="site-logo-mark">LR</div><div class="site-logo-text">Ledger<span>Rate</span></div></a>
+      <nav class="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+        <a href="index.html" class="nav-tab">Calculator</a>
+        <a href="quote.html" class="nav-tab">Quote</a>
+        <a href="goal.html" class="nav-tab" aria-current="page">Goal</a>
+        <a href="invoice.html" class="nav-tab">Invoice</a>
+        <a href="history.html" class="nav-tab">History</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <div id="auth-nav-desktop" class="hidden md:flex items-center gap-2"></div>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 text-paperdim hover:text-paper" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gold/10 px-4 py-3 flex flex-col gap-3">
+      <a href="index.html" class="nav-tab">Calculator</a>
+      <a href="quote.html" class="nav-tab">Quote</a>
+      <a href="goal.html" class="nav-tab" aria-current="page">Goal</a>
+      <a href="invoice.html" class="nav-tab">Invoice</a>
+      <a href="history.html" class="nav-tab">History</a>
+      <div id="auth-nav-mobile" class="pt-2 border-t border-gold/10 flex flex-col gap-2"></div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
+    <div class="ad-slot mb-8" data-ad-slot="leaderboard" aria-label="Advertisement">Ad — Leaderboard 728×90</div>
+
+    <div class="page-hero">
+      <div class="hero-accent"></div>
+      <h1>Income Goal Calculator</h1>
+      <p>Start with the number you want to earn this year — we'll work backwards to the hourly rate that gets you there.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <form id="goal-form" class="ledger-panel space-y-6">
+        <div>
+          <label for="goal-target" class="field-label">Annual income goal</label>
+          <input type="number" id="goal-target" class="field-input font-mono num" value="100000" min="0" step="1000">
+        </div>
+        <div>
+          <label for="goal-expenses" class="field-label">Monthly expenses</label>
+          <div class="flex items-center gap-3">
+            <input type="range" id="goal-expenses" min="1000" max="15000" step="100" value="4000" class="flex-1">
+            <span class="slider-val font-mono num text-greenbright text-sm w-24 text-right">$4,000.00</span>
+          </div>
+        </div>
+        <div>
+          <label for="goal-savings" class="field-label">Savings (% of expenses)</label>
+          <div class="flex items-center gap-3">
+            <input type="range" id="goal-savings" min="0" max="50" step="1" value="20" class="flex-1">
+            <span id="goal-savings-display" class="font-mono num text-goldbright text-sm w-12 text-right">20%</span>
+          </div>
+        </div>
+        <div>
+          <label for="goal-tax" class="field-label">Tax rate</label>
+          <div class="flex items-center gap-3">
+            <input type="range" id="goal-tax" min="0" max="45" step="1" value="30" class="flex-1">
+            <span id="goal-tax-display" class="font-mono num text-goldbright text-sm w-12 text-right">30%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="goal-hours" class="field-label">Billable hours / week</label>
+            <input type="number" id="goal-hours" class="field-input font-mono num" value="30" min="1" max="80">
+          </div>
+          <div>
+            <label for="goal-weeks-off" class="field-label">Weeks off / year</label>
+            <input type="number" id="goal-weeks-off" class="field-input font-mono num" value="4" min="0" max="20">
+          </div>
+        </div>
+      </form>
+      <div>
+        <h2 class="font-display text-base font-semibold text-paperdim mb-4 uppercase tracking-wider text-xs">Rate needed</h2>
+        <div class="ledger-tape" id="goal-tape"></div>
+      </div>
+    </div>
+
+    <div class="ad-slot my-10" data-ad-slot="rectangle" aria-label="Advertisement">Ad — Medium Rectangle 300×250</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-paperdim">
+      <span>&copy; 2026 LedgerRate</span>
+      <div class="flex gap-4">
+        <a href="account.html" class="text-gold hover:text-goldbright">Account</a>
+        <a href="privacy.html" class="text-gold hover:text-goldbright">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 pb-6"><div class="ad-slot" data-ad-slot="leaderboard" aria-label="Advertisement">Ad — Leaderboard 728×90</div></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/goal.js"></script>
+</body>
+</html>

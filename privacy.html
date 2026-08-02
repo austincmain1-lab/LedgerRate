@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — LedgerRate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F1D17',
+            panel: '#16261F',
+            panel2: '#1C2E25',
+            paper: '#EDEAE1',
+            paperdim: '#B9C0B5',
+            gold: '#C9A227',
+            goldbright: '#E0BA3D',
+            green: '#2F9469',
+            greenbright: '#3FBE87',
+            brick: '#C1503F',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-ink text-paper min-h-screen flex flex-col">
+
+  <header class="border-b border-gold/10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-display font-bold text-lg text-goldbright tracking-tight">LedgerRate</a>
+
+      <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+        <a href="index.html" class="nav-tab">Rate Calculator</a>
+        <a href="invoice.html" class="nav-tab">Invoice</a>
+        <a href="history.html" class="nav-tab">History</a>
+      </nav>
+
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-paperdim hover:text-paper" aria-label="Toggle menu" aria-expanded="false">
+        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gold/10 px-4 py-3 flex flex-col gap-3">
+      <a href="index.html" class="nav-tab">Rate Calculator</a>
+      <a href="invoice.html" class="nav-tab">Invoice</a>
+      <a href="history.html" class="nav-tab">History</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-8">
+
+    <div class="ad-slot mb-8" data-ad-slot="leaderboard" aria-label="Advertisement">Ad — Leaderboard 728×90</div>
+
+    <div class="ledger-panel max-w-3xl prose prose-invert">
+      <h1 class="font-display text-3xl font-bold text-paper mb-6">Privacy Policy</h1>
+      <p class="text-paperdim text-sm mb-6">Last updated: August 2, 2026</p>
+
+      <div class="space-y-6 text-paperdim text-sm leading-relaxed">
+        <section>
+          <h2 class="font-display text-lg font-semibold text-paper mb-2">Overview</h2>
+          <p>LedgerRate is a free, client-side web application. All rate calculations and invoice data are processed and stored entirely in your browser using localStorage. We do not operate a backend server and do not collect personal data from you directly.</p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-lg font-semibold text-paper mb-2">Local Storage</h2>
+          <p>When you save a rate snapshot or invoice, the data is written to your browser's localStorage on your device. This data never leaves your device unless you choose to export or print it. You can delete saved entries from the History page or clear your browser's site data at any time.</p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-lg font-semibold text-paper mb-2">Third-Party Advertising</h2>
+          <p>LedgerRate may display advertisements from third-party ad networks such as Google AdSense, Media.net, or Adsterra. These networks may use cookies and similar technologies to serve relevant ads and measure ad performance. We do not control these third-party cookies. Please refer to each ad network's privacy policy for details on how they handle your data.</p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-lg font-semibold text-paper mb-2">Analytics</h2>
+          <p>We do not currently use analytics services. If this changes, this policy will be updated accordingly.</p>
+        </section>
+
+        <section>
+          <h2 class="font-display text-lg font-semibold text-paper mb-2">Contact</h2>
+          <p>If you have questions about this privacy policy, please open an issue on our GitHub repository or contact us through the project page.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="ad-slot my-8" data-ad-slot="rectangle" aria-label="Advertisement">Ad — Medium Rectangle 300×250</div>
+
+  </main>
+
+  <footer class="border-t border-gold/10 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-paperdim">
+      <span>&copy; 2026 LedgerRate</span>
+      <a href="privacy.html" class="text-gold hover:text-goldbright transition-colors">Privacy Policy</a>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-6">
+      <div class="ad-slot" data-ad-slot="leaderboard" aria-label="Advertisement">Ad — Leaderboard 728×90</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
